@@ -1,0 +1,19 @@
+{
+  "name": "gta-news-brasil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal de notícias GTA com ingestão RSS, resumos e monetização por anúncios.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "ingest": "node scripts/ingest.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "openai": "^4.77.0",
+    "rss-parser": "^3.13.0"
+  }
+}
