@@ -1,0 +1,29 @@
+name: Atualizar notícias GTA e Games
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Coletar feeds e preparar artigos
+        run: npm run ingest
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-4.1-mini
+          AUTO_PUBLISH: "true"
+          MIN_DESCRIPTION_LENGTH: "180"
+      - name: Salvar atualizações
+        run: |
+          git config user.name "GTA News Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/articles.json
+          git diff --cached --quiet || (git commit -m "Atualiza notícias automaticamente" && git push)
